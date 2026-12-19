@@ -1,0 +1,60 @@
+name: 매매기준율 수집
+
+on:
+  schedule:
+    - cron: '30 0 * * 1-5'   # 한국 시간 평일 09:30
+    - cron: '30 1 * * 1-5'   # 한국 시간 평일 10:30(늦게 고시되거나 실패했을 때 다시)
+  workflow_dispatch:
+    inputs:
+      start:
+        description: '채울 시작일 YYYY-MM-DD (비우면 오늘)'
+        required: false
+      end:
+        description: '채울 끝일 YYYY-MM-DD (비우면 시작일)'
+        required: false
+      verify:
+        description: '시험만(마지막 저장일을 다시 받아 비교)'
+        type: boolean
+        default: false
+  push:
+    paths:
+      - 'scripts/**'
+      - '.github/workflows/**'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fetch-rates
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: 받기
+        id: run
+        continue-on-error: true
+        run: |
+          if [ "${{ github.event_name }}" = "push" ] || [ "${{ inputs.verify }}" = "true" ]; then
+            python scripts/fetch.py --verify
+          else
+            python scripts/fetch.py --start "${{ inputs.start }}" --end "${{ inputs.end }}"
+          fi
+      - name: 저장소에 올리기
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add rates.json status.json
+          if git diff --cached --quiet; then echo "바뀐 것 없음"; exit 0; fi
+          git commit -m "매매기준율 수집 $(TZ=Asia/Seoul date +%F\ %H:%M)"
+          git push
+      - name: 실패 알림
+        if: steps.run.outcome == 'failure'
+        run: |
+          cat status.json
+          exit 1
