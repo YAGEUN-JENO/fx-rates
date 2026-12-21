@@ -1,7 +1,7 @@
 {
- "checked": "2026-12-21T10:43:59+09:00",
- "mode": "verify",
+ "checked": "2026-12-21T10:44:47+09:00",
+ "mode": "fetch",
  "ok": true,
- "message": "2026-12-18 다시 받은 값이 저장값과 모두 같음",
- "response_sample": "\r\n\r\n\r\n\r\n\r\n\r\n?test0=test&updown=0&USD=1,349.90&updown1=1&&diff1=-.9&JPY=835.72&updown2=0&&diff2=2.97&EUR=1,448.31&updown3=0&&diff3=7.14&GBP=1,726.52&updown4=0&&diff4=3.24&CAD=934.93&updown5=0&&diff5=2.15&CHF=1,556.89&updown6=0&&diff6=9.32&AUD=870.28&updown7=0&&diff7=7.52&NZD=721.59&updown8=0&&diff8=3.37&CNH=200.75&updown9=1&&diff9=-.07&HKD=172.30&updown10=1&&diff10=-.1&TWD=40.76&updown11=1&&diff11=-.07&MNT=0.37&updown12=3&&diff12=0&KZT=2.91&updown13=0&&diff13=.02&THB=39.63&updown14=1&&diff14=-.09&SGD=1,037.39&updown15=0&&diff15=1.78&IDR=7.33&updown16=1&&diff16=-.02&MYR=322.75&updown17=1&&diff17"
+ "message": "2026-12-21 저장(add): {'USD': 1340.9, 'JPY': 828.87, 'EUR': 1431.01, 'GBP': 1712.66, 'CNH': 200.28}",
+ "response_sample": "\r\n\r\n\r\n\r\n\r\n\r\n?test0=test&updown=0&USD=1,340.90&updown1=1&&diff1=-9&JPY=828.87&updown2=1&&diff2=-6.85&EUR=1,431.01&updown3=1&&diff3=-17.3&GBP=1,712.66&updown4=1&&diff4=-13.86&CAD=929.86&updown5=1&&diff5=-5.07&CHF=1,542.95&updown6=1&&diff6=-13.94&AUD=866.42&updown7=1&&diff7=-3.86&NZD=717.78&updown8=1&&diff8=-3.81&CNH=200.28&updown9=1&&diff9=-.47&HKD=171.15&updown10=1&&diff10=-1.15&TWD=40.49&updown11=1&&diff11=-.27&MNT=0.37&updown12=3&&diff12=0&KZT=2.89&updown13=1&&diff13=-.02&THB=39.16&updown14=1&&diff14=-.47&SGD=1,029.36&updown15=1&&diff15=-8.03&IDR=7.29&updown16=1&&diff16=-.04&MYR=320.33&updown"
 }
