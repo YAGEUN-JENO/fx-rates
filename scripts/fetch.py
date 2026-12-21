@@ -1,7 +1,7 @@
 """서울외국환중개 매매기준율 자동 수집(미국 · 일본 · 유로 · 중국 · 영국).
 
 사용:
-  python scripts/fetch.py                       # 오늘(한국 시간) 평일이면 받기
+  python scripts/fetch.py                       # 마지막 저장일 다음 날부터 오늘(한국 시간)까지 평일 받기(빠진 날 자동 보충)
   python scripts/fetch.py --start 2026-01-02 --end 2026-01-31   # 기간 채우기(평일만)
   python scripts/fetch.py --verify              # 마지막으로 저장된 날을 다시 받아 저장값과 비교(시험)
 
@@ -156,8 +156,14 @@ def main():
         return 0 if ok else 1
 
     today = now_kst().date()
-    start = dt.date.fromisoformat(a.start) if a.start else today
-    end = dt.date.fromisoformat(a.end) if a.end else start
+    auto = not a.start
+    if auto:
+        # 예약이 빠진 날이 있어도 메워지도록 마지막 저장일 다음 날부터 받습니다. 이미 오늘까지 있으면 오늘만 다시 확인합니다.
+        end = dt.date.fromisoformat(a.end) if a.end else today
+        start = min(dt.date.fromisoformat(data['dates'][-1]) + dt.timedelta(days=1), end)
+    else:
+        start = dt.date.fromisoformat(a.start)
+        end = dt.date.fromisoformat(a.end) if a.end else start
     msgs, ok_all, sample = [], True, ''
     for d in weekdays(start, end):
         try:
@@ -168,6 +174,9 @@ def main():
         msgs.append(msg)
         sample = sample or text
         print(msg)
+        if auto and not ok:
+            # 뒤의 날을 먼저 저장하면 이 날이 빈 채로 넘어가므로 멈추고, 다음 실행이 이 날부터 다시 받습니다.
+            break
         if start != end:
             time.sleep(1)
     if not msgs:
@@ -175,7 +184,7 @@ def main():
     data['last_date'] = data['dates'][-1]
     data['updated'] = now_kst().isoformat(timespec='seconds')
     save(data)
-    status(ok_all, 'fetch' if start == end else 'backfill', ' / '.join(msgs)[-1500:], sample)
+    status(ok_all, 'fetch' if auto else 'backfill', ' / '.join(msgs)[-1500:], sample)
     return 0 if ok_all else 1
 
 
