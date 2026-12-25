@@ -1,0 +1,23 @@
+name: 휴일 응답 확인(임시)
+on:
+  push:
+    branches: ['claude/project-thread-67dp2c']
+    paths: ['.github/workflows/probe.yml']
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          cat > /tmp/p.py <<'P'
+          import sys, time, datetime as dt
+          sys.path.insert(0, 'scripts')
+          import fetch
+          for d in '2026-02-13 2026-02-16 2026-02-17 2026-02-18 2026-02-19 2026-05-04 2026-05-05 2026-05-06 2026-10-02 2026-10-05 2026-10-06 2026-12-19 2026-12-25 2026-12-28'.split():
+              try: print(d, repr(fetch.get(dt.date.fromisoformat(d)).strip()[:420]), flush=True)
+              except Exception as e: print(d, 'ERR', e, flush=True)
+              time.sleep(1)
+          P
+          python3 /tmp/p.py
