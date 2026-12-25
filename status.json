@@ -1,7 +1,7 @@
 {
- "checked": "2026-12-25T12:40:48+09:00",
+ "checked": "2026-12-25T11:23:49+09:00",
  "mode": "fetch",
- "ok": true,
- "message": "2026-12-25 빈 값 — 휴일(또는 아직 고시 전) 후보로 두고 넘어감 / 2026-12-24은 그대로 읽혀 사이트는 정상, 휴일(또는 아직 고시 전)로 봄",
+ "ok": false,
+ "message": "2026-12-25 응답에서 USD,JPY,EUR,CNH,GBP 값을 찾지 못함",
  "response_sample": "\r\n\r\n\r\n\r\n\r\n\r\n?test0=test&updown=0&loading=ok&"
 }
