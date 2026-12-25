@@ -1,7 +1,7 @@
 {
- "checked": "2026-12-25T11:23:49+09:00",
- "mode": "fetch",
- "ok": false,
- "message": "2026-12-25 응답에서 USD,JPY,EUR,CNH,GBP 값을 찾지 못함",
- "response_sample": "\r\n\r\n\r\n\r\n\r\n\r\n?test0=test&updown=0&loading=ok&"
+ "checked": "2026-12-25T12:41:57+09:00",
+ "mode": "verify",
+ "ok": true,
+ "message": "2026-12-24 다시 받은 값이 저장값과 모두 같음",
+ "response_sample": "\r\n\r\n\r\n\r\n\r\n\r\n?test0=test&updown=0&USD=1,338.20&updown1=0&&diff1=.6&JPY=826.79&updown2=1&&diff2=-.83&EUR=1,428.39&updown3=1&&diff3=-2.98&GBP=1,706.54&updown4=1&&diff4=-4.92&CAD=931.44&updown5=1&&diff5=-.91&CHF=1,545.71&updown6=1&&diff6=-.56&AUD=870.03&updown7=0&&diff7=.05&NZD=719.35&updown8=1&&diff8=-1.42&CNH=199.35&updown9=1&&diff9=-.06&HKD=170.79&updown10=0&&diff10=.04&TWD=40.47&updown11=0&&diff11=.06&MNT=0.37&updown12=3&&diff12=0&KZT=2.90&updown13=0&&diff13=.01&THB=39.28&updown14=0&&diff14=.01&SGD=1,028.40&updown15=0&&diff15=.31&IDR=7.26&updown16=3&&diff16=0&MYR=320.91&updown17=0&&diff17=.57&"
 }
