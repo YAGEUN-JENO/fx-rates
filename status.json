@@ -1,7 +1,7 @@
 {
- "checked": "2026-12-28T10:46:28+09:00",
+ "checked": "2026-12-28T11:26:01+09:00",
  "mode": "fetch",
  "ok": true,
- "message": "2026-12-25 빈 값 — 휴일(또는 아직 고시 전) 후보로 두고 넘어감 / 2026-12-28 저장(add): {'USD': 1335.4, 'JPY': 824.5, 'EUR': 1428.81, 'GBP': 1707.84, 'CNH': 199.72}",
- "response_sample": "\r\n\r\n\r\n\r\n\r\n\r\n?test0=test&updown=0&loading=ok&"
+ "message": "2026-12-28 저장(update): {'USD': 1335.4, 'JPY': 824.5, 'EUR': 1428.81, 'GBP': 1707.84, 'CNH': 199.72}",
+ "response_sample": "\r\n\r\n\r\n\r\n\r\n\r\n?test0=test&updown=0&USD=1,335.40&updown1=1&&diff1=-2.8&JPY=824.50&updown2=1&&diff2=-2.29&EUR=1,428.81&updown3=0&&diff3=.42&GBP=1,707.84&updown4=0&&diff4=1.3&CAD=930.82&updown5=1&&diff5=-.62&CHF=1,547.21&updown6=0&&diff6=1.5&AUD=869.41&updown7=1&&diff7=-.62&NZD=719.91&updown8=0&&diff8=.56&CNH=199.72&updown9=0&&diff9=.37&HKD=170.37&updown10=1&&diff10=-.42&TWD=40.46&updown11=1&&diff11=-.01&MNT=0.37&updown12=3&&diff12=0&KZT=2.93&updown13=0&&diff13=.03&THB=39.19&updown14=1&&diff14=-.09&SGD=1,028.06&updown15=1&&diff15=-.34&IDR=7.25&updown16=1&&diff16=-.01&MYR=321.09&updown17=0&&diff17=."
 }
