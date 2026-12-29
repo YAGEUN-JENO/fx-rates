@@ -1,7 +1,7 @@
 {
- "checked": "2026-12-29T11:40:26+09:00",
+ "checked": "2026-12-29T12:25:48+09:00",
  "mode": "fetch",
  "ok": true,
- "message": "2026-12-29 저장(add): {'USD': 1336.7, 'JPY': 821.7, 'EUR': 1426.26, 'GBP': 1707.3, 'CNH': 199.91}",
+ "message": "2026-12-29 저장(update): {'USD': 1336.7, 'JPY': 821.7, 'EUR': 1426.26, 'GBP': 1707.3, 'CNH': 199.91}",
  "response_sample": "\r\n\r\n\r\n\r\n\r\n\r\n?test0=test&updown=0&USD=1,336.70&updown1=0&&diff1=1.3&JPY=821.70&updown2=1&&diff2=-2.8&EUR=1,426.26&updown3=1&&diff3=-2.55&GBP=1,707.30&updown4=1&&diff4=-.54&CAD=931.27&updown5=0&&diff5=.45&CHF=1,545.23&updown6=1&&diff6=-1.98&AUD=870.19&updown7=0&&diff7=.78&NZD=718.94&updown8=1&&diff8=-.97&CNH=199.91&updown9=0&&diff9=.19&HKD=170.54&updown10=0&&diff10=.17&TWD=40.41&updown11=1&&diff11=-.05&MNT=0.37&updown12=3&&diff12=0&KZT=2.94&updown13=0&&diff13=.01&THB=39.27&updown14=0&&diff14=.08&SGD=1,026.93&updown15=1&&diff15=-1.13&IDR=7.25&updown16=3&&diff16=0&MYR=320.74&updown17=1&&diff17=-.3"
 }
